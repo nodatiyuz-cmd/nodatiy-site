@@ -141,6 +141,25 @@ if(!window.PV&&d.h.length)for(let k=0;k<d.h.length;k+=20)fetch("/api/views?ids="
 $("svx").onclick=svShut;sv.addEventListener("click",e=>{if(e.target===sv)svShut()});$("svb").addEventListener("click",()=>{svShut();pick($("svb").dataset.goal)});
 addEventListener("keydown",e=>{if(sv.hidden||!md.hidden)return;if(e.key==="Escape")svShut();else if(e.key==="Tab"){const f=[...sv.querySelectorAll("a,button")],n=e.shiftKey?f[0]:f[f.length-1];if(document.activeElement===n||(e.shiftKey&&document.activeElement===$("sp"))){e.preventDefault();(e.shiftKey?f[f.length-1]:f[0]).focus()}}},true);
 
+/* ---------- obyektiv ichidagi ishlar: katakcha kattalashib linzani to'ldiradi ---------- */
+{const wl=$("wl"),TL=[...wl.querySelectorAll("a")],HV0=matchMedia("(hover:hover) and (pointer:fine)").matches;let cu=null,zm=null,tm=0;
+const big=a=>a.dataset.l==="r"?"assets/reels/"+a.dataset.id+".webp":"assets/works/s/"+a.dataset.id+".webp";
+TL.forEach(a=>a.dataset.id=(a.dataset.l==="r"?RL:GA)[a.dataset.i].dataset.id);
+const at=(z,a)=>{const w=wl.getBoundingClientRect(),r=a.firstElementChild.getBoundingClientRect();z.style.left=r.left-w.left+"px";z.style.top=r.top-w.top+"px";z.style.width=r.width+"px";z.style.height=r.height+"px";z.style.borderRadius="10px"};
+const drop=(z,a)=>{if(!z)return;if(a)at(z,a);else z.style.opacity=0;setTimeout(()=>z.remove(),a?620:560)};
+const grow=a=>{if(a===cu)return;const old=zm;cu=a;zm=document.createElement("div");zm.className="zm";const s=new Image,z=zm;s.alt="";s.src=a.firstElementChild.src;zm.append(s);
+const h=new Image;h.onload=()=>{s.src=h.src};h.src=big(a);
+at(zm,a);wl.append(zm);wl.classList.add("ho");zm.offsetWidth;Object.assign(zm.style,{left:0,top:0,width:"100%",height:"100%",borderRadius:"50%"});if(old)setTimeout(()=>old.remove(),RM?0:620)};
+const back=()=>{clearTimeout(tm);const z=zm,a=cu;zm=cu=null;drop(z,a);setTimeout(()=>{if(!zm)wl.classList.remove("ho")},620)};
+const open=a=>{L=a.dataset.l==="r"?RL:GA;show(+a.dataset.i);md.hidden=false;document.documentElement.style.overflow="hidden";$("mx").focus()};
+if(HV0){wl.addEventListener("pointermove",e=>{const a=e.target.closest("a");if(!a||a===cu)return;clearTimeout(tm);tm=setTimeout(()=>grow(a),zm?170:70)},{passive:true});wl.addEventListener("pointerleave",back);
+wl.addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const a=cu||e.target.closest("a");if(a)open(a)})}
+else{/* telefon: bosilsa kattalashadi, yana bosilsa ochiladi; tegilmasa navbat bilan o'zi chiqadi */
+let us=0,on=false;wl.addEventListener("click",e=>{e.preventDefault();us=performance.now();if(cu){open(cu);return}const a=e.target.closest("a");if(a)grow(a)});
+new IntersectionObserver(e=>on=e[0].isIntersecting,{threshold:.5}).observe(wl);
+if(!RM)setInterval(()=>{if(!on||document.hidden||!md.hidden||performance.now()-us<5000)return;if(cu){back();return}
+const w=wl.getBoundingClientRect(),c=TL.filter(a=>{const r=a.getBoundingClientRect();return r.left>w.left+w.width*.16&&r.right<w.right-w.width*.16});if(c.length)grow(c[Math.random()*c.length|0])},2600)}}
+
 /* ---------- kamera: rang sichqoncha kirgan nuqtadan diafragmadek ochiladi ---------- */
 const CM=[...document.querySelectorAll(".cam")],HV=matchMedia("(hover:hover) and (pointer:fine)").matches;
 CM.forEach(c=>{const at=e=>{const r=c.getBoundingClientRect();c.style.setProperty("--x",(e.clientX-r.left)/r.width*100+"%");c.style.setProperty("--y",(e.clientY-r.top)/r.height*100+"%")};

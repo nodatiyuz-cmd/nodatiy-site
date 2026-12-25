@@ -76,7 +76,12 @@ SVD['podcast-production']['n']='podkast'
 SVD['youtube-kontent']['o']=[["Alohida video",TY("Intervyu, suhbat yoki boshqa formatdagi bitta video: syomka, montaj va nashrga tayyorlash.")],[TY("Kanalni to'liq yuritish"),TY("Podkast yoki kanalingiz to'liq menda bo'ladi: syomka, montaj, muqova, yuklash va nashr.")]]
 svd=json.dumps(SVD,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 b=open(A+'body.html',encoding='utf-8').read()
-for k,v in dict(WORKS=works,REELS=reels,SEG=seg,TAR="".join(tar),EXTRA=ex,TERMS=tm,BACK=back).items():
+# obyektiv ichidagi yurib turuvchi katakchalar
+def wrow(l,k,v):
+    c=''.join(f'<a tabindex="-1" data-l="{k}" data-i="{n}" href="https://www.youtube.com/{"shorts/" if v else "watch?v="}{i}" target="_blank" rel="noopener"><img src="assets/{"reels" if v else "works"}/t/{i}.webp" width="{198 if v else 336}" height="{352 if v else 189}" alt="" decoding="async"></a>' for n,i in l)
+    return f'<div class="wr{" v" if v else ""}"><div>{c}{c}</div></div>'
+_w=[(n,x[0]) for n,x in enumerate(W)];wall=wrow(_w[0:5],'g',0)+wrow([(n,R[n]) for n in(0,5,3,7,1,8,4,2,9,6)],'r',1)+wrow(_w[5:10],'g',0)+wrow(_w[10:15],'g',0)
+for k,v in dict(WALL=wall,WORKS=works,REELS=reels,SEG=seg,TAR="".join(tar),EXTRA=ex,TERMS=tm,BACK=back).items():
     assert '{{'+k+'}}' in b,k
     b=b.replace('{{'+k+'}}',v)
 # tipografik apostrof: faqat ko'rinadigan matnda
@@ -90,6 +95,10 @@ from PIL import Image
 os.makedirs(G+'assets/works/s',exist_ok=True)
 for i,*_ in W:
     if not os.path.exists(G+f'assets/works/s/{i}.webp'):Image.open(G+f'assets/works/{i}.webp').convert('RGB').resize((720,405),Image.LANCZOS).save(G+f'assets/works/s/{i}.webp',quality=76,method=6)
+for i,*_ in W:
+    if not os.path.exists(G+f'assets/works/t/{i}.webp'):os.makedirs(G+'assets/works/t',exist_ok=True);Image.open(G+f'assets/works/{i}.webp').convert('RGB').resize((336,189),Image.LANCZOS).save(G+f'assets/works/t/{i}.webp',quality=72,method=6)
+for i in R:
+    if not os.path.exists(G+f'assets/reels/t/{i}.webp'):os.makedirs(G+'assets/reels/t',exist_ok=True);Image.open(G+f'assets/reels/{i}.webp').convert('RGB').resize((198,352),Image.LANCZOS).save(G+f'assets/reels/t/{i}.webp',quality=72,method=6)
 VR={}
 for f in('apple.css','apple.js','views2.js','sp.js'):
     d=open(A+f,'rb').read();open(G+'assets/'+f,'wb').write(d);VR[f]=hashlib.md5(d).hexdigest()[:8]
