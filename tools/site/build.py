@@ -108,7 +108,7 @@ for i in R:
     if not os.path.exists(G+f'assets/reels/t/{i}.webp'):os.makedirs(G+'assets/reels/t',exist_ok=True);Image.open(G+f'assets/reels/{i}.webp').convert('RGB').resize((198,352),Image.LANCZOS).save(G+f'assets/reels/t/{i}.webp',quality=72,method=6)
 VR={}
 for f in('apple.css','apple.js','views2.js','sp.js'):
-    d=open(A+f,'rb').read();open(G+'assets/'+f,'wb').write(d);VR[f]=hashlib.md5(d).hexdigest()[:8]
+    d=open(A+f,'rb').read().replace(b'views?total=1',b'views?total=%d'%len({x[0] for v in ns['VIDEOS'].values() for x in v}));open(G+'assets/'+f,'wb').write(d);VR[f]=hashlib.md5(d).hexdigest()[:8]
 vv=lambda t:re.sub(r'assets/(apple\.css|apple\.js|views2\.js|sp\.js)"',lambda m:f'assets/{m[1]}?v={VR[m[1]]}"',t)
 head=open(A+'head.html',encoding='utf-8').read()
 page=vv(head+'<link rel="stylesheet" href="/assets/apple.css">\n</head>\n<body>\n'+b+'\n<script src="/assets/apple.js"></script>\n</body>\n</html>\n')

@@ -34,7 +34,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
   if (!ids.length) return json({}, "public, max-age=300");
 
   const cache = caches.default;
-  const key = new Request(url.origin + "/__views/" + (total ? "total" : ids.join(",")));
+  const key = new Request(url.origin + "/__views/" + (total ? "total-" + ids.length + ids[0] : ids.join(",")));
   const hit = await cache.match(key);
   if (hit) return hit;
 
