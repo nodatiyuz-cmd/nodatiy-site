@@ -5,7 +5,7 @@
 English: Hojimuqon (Nodatiy) is a videographer and video editor in Uzbekistan. He produces podcasts and YouTube content for businesses and experts: filming, sound, lighting, editing and publishing.
 Русский: Hojimuqon (Nodatiy) — видеограф и монтажёр из Узбекистана. Делает продакшн подкастов и YouTube-контента для бизнеса и экспертов: съёмка, звук, свет, монтаж и публикация.
 
-Sayt tili: o'zbek (lotin yozuvi). Rasmiy sayt: https://nodatiy.com/
+Sayt tillari: o'zbek (asosiy, lotin yozuvi), ruscha https://nodatiy.com/ru/ , inglizcha https://nodatiy.com/en/. Rasmiy sayt: https://nodatiy.com/
 
 ## Sahifalar
 - [Bosh sahifa](https://nodatiy.com/): xizmatlar, qilingan ishlar, loyihalar, texnika, buyurtma formasi

@@ -128,9 +128,10 @@ for _sl in VIDEOS:
 # DATA-END
 VERTICAL = {"reels-short-form"}
 urls=[(BASE+"/","1.0",True)]+[(f"{BASE}/xizmatlar/{s[0]}/","0.8",False) for s in SERVICES]
-sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
-for u,p,img in urls:
-    sm+=f'  <url>\n    <loc>{u}</loc>\n    <lastmod>{LASTMOD}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{p}</priority>\n'+(f'    <image:image><image:loc>{BASE}/assets/og-3.jpg</image:loc></image:image>\n' if img else '')+'  </url>\n'
+sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+for u,p,img in [(u.replace(BASE+"/",f"{BASE}/{l}",1),p,i) for l in("","ru/","en/") for u,p,i in urls]:
+    _r=re.sub(r"^(?:ru|en)/","",u[len(BASE)+1:])
+    sm+=f'  <url>\n    <loc>{u}</loc>\n'+"".join(f'    <xhtml:link rel="alternate" hreflang="{k}" href="{BASE}/{l}{_r}"/>\n' for k,l in(("uz",""),("ru","ru/"),("en","en/"),("x-default","")))+f'    <lastmod>{LASTMOD}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{p}</priority>\n'+(f'    <image:image><image:loc>{BASE}/assets/og-3.jpg</image:loc></image:image>\n' if img else '')+'  </url>\n'
 open("sitemap.xml","w").write(sm+'</urlset>\n'); print("Yaratildi:",len(SERVICES),"sahifa + sitemap")
 
 
@@ -143,11 +144,11 @@ PHONE="+998 20 011 91 81"; TG="https://t.me/Hojimuqonn"; IG="https://www.instagr
 SUM_UZ="Hojimuqon (Nodatiy) — O'zbekistondagi videograf va montajchi. Bizneslar va ekspertlar uchun podcast va YouTube production qiladi: syomka, ovoz, yorug'lik, montaj va nashr. 3+ yillik tajriba, 50+ professional podkast."
 SUM_EN="English: Hojimuqon (Nodatiy) is a videographer and video editor in Uzbekistan. He produces podcasts and YouTube content for businesses and experts: filming, sound, lighting, editing and publishing."
 SUM_RU="Русский: Hojimuqon (Nodatiy) — видеограф и монтажёр из Узбекистана. Делает продакшн подкастов и YouTube-контента для бизнеса и экспертов: съёмка, звук, свет, монтаж и публикация."
-short=f"# Nodatiy — {NAME}\n\n> {SUM_UZ}\n\n{SUM_EN}\n{SUM_RU}\n\nSayt tili: o'zbek (lotin yozuvi). Rasmiy sayt: {BASE}/\n\n## Sahifalar\n- [Bosh sahifa]({BASE}/): xizmatlar, qilingan ishlar, loyihalar, texnika, buyurtma formasi\n"
+short=f"# Nodatiy — {NAME}\n\n> {SUM_UZ}\n\n{SUM_EN}\n{SUM_RU}\n\nSayt tillari: o'zbek (asosiy, lotin yozuvi), ruscha {BASE}/ru/ , inglizcha {BASE}/en/. Rasmiy sayt: {BASE}/\n\n## Sahifalar\n- [Bosh sahifa]({BASE}/): xizmatlar, qilingan ishlar, loyihalar, texnika, buyurtma formasi\n"
 short+="\n## Xizmatlar\n"+"".join(f"- [{t}]({BASE}/xizmatlar/{sl}/): {sh}\n" for sl,t,g,sh,ld_,pt in SERVICES)
 short+=f"\n## Aloqa\n- Telegram: {TG}\n- Instagram: {IG}\n- YouTube: {YT}\n- Telefon: {PHONE}\n- Buyurtma formasi: {BASE}/#buyurtma\n\n## Optional\n- [To'liq tavsif (barcha ma'lumot bir faylda)]({BASE}/llms-full.txt)\n- [Sitemap]({BASE}/sitemap.xml)\n"
 open("llms.txt","w").write(short)
-full=f"# Nodatiy — {NAME} (to'liq tavsif)\n\n> {SUM_UZ}\n\n{SUM_EN}\n{SUM_RU}\n\nRasmiy sayt: {BASE}/ . Sayt tili: o'zbek (lotin yozuvi). Yangilangan: {LASTMOD}.\n"
+full=f"# Nodatiy — {NAME} (to'liq tavsif)\n\n> {SUM_UZ}\n\n{SUM_EN}\n{SUM_RU}\n\nRasmiy sayt: {BASE}/ . Sayt tillari: o'zbek (asosiy, lotin yozuvi), ruscha {BASE}/ru/ , inglizcha {BASE}/en/. Yangilangan: {LASTMOD}.\n"
 full+=f"""
 ## Kim bu?
 {NAME} (Hojimuqon, brend: Nodatiy) — videograf va montajchi. Yo'lini PDP Academy'da stajyorlikdan boshlagan, keyin to'qqiz oy shu yerda o'quv darslari, intervyu va tadbirlarni suratga olgan. Hozir Fikr Yetakchilari va Soha Vakili podcast kabi loyihalarda ishlaydi. Vizual va audio sifatiga alohida e'tibor beradi. Texnik ijro bilan cheklanmaydi: opening, montaj va umumiy kontent yechimlari bo'yicha maslahat ham beradi.

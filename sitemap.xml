@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://nodatiy.com/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/"/>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
@@ -9,36 +13,202 @@
   </url>
   <url>
     <loc>https://nodatiy.com/xizmatlar/podcast-production/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/xizmatlar/podcast-production/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/xizmatlar/podcast-production/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/xizmatlar/podcast-production/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/xizmatlar/podcast-production/"/>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nodatiy.com/xizmatlar/youtube-kontent/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/xizmatlar/youtube-kontent/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/xizmatlar/youtube-kontent/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/xizmatlar/youtube-kontent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/xizmatlar/youtube-kontent/"/>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nodatiy.com/xizmatlar/reels-short-form/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/xizmatlar/reels-short-form/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/xizmatlar/reels-short-form/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/xizmatlar/reels-short-form/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/xizmatlar/reels-short-form/"/>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nodatiy.com/xizmatlar/tadbir-syomkasi/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/xizmatlar/tadbir-syomkasi/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/xizmatlar/tadbir-syomkasi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/xizmatlar/tadbir-syomkasi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/xizmatlar/tadbir-syomkasi/"/>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nodatiy.com/xizmatlar/travel-event-video/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/xizmatlar/travel-event-video/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/xizmatlar/travel-event-video/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/xizmatlar/travel-event-video/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/xizmatlar/travel-event-video/"/>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nodatiy.com/xizmatlar/online-kurs-kontenti/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/xizmatlar/online-kurs-kontenti/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/xizmatlar/online-kurs-kontenti/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/xizmatlar/online-kurs-kontenti/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/xizmatlar/online-kurs-kontenti/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nodatiy.com/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://nodatiy.com/assets/og-3.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nodatiy.com/ru/xizmatlar/podcast-production/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/xizmatlar/podcast-production/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/xizmatlar/podcast-production/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/xizmatlar/podcast-production/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/xizmatlar/podcast-production/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nodatiy.com/ru/xizmatlar/youtube-kontent/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/xizmatlar/youtube-kontent/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/xizmatlar/youtube-kontent/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/xizmatlar/youtube-kontent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/xizmatlar/youtube-kontent/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nodatiy.com/ru/xizmatlar/reels-short-form/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/xizmatlar/reels-short-form/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/xizmatlar/reels-short-form/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/xizmatlar/reels-short-form/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/xizmatlar/reels-short-form/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nodatiy.com/ru/xizmatlar/tadbir-syomkasi/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/xizmatlar/tadbir-syomkasi/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/xizmatlar/tadbir-syomkasi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/xizmatlar/tadbir-syomkasi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/xizmatlar/tadbir-syomkasi/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nodatiy.com/ru/xizmatlar/travel-event-video/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/xizmatlar/travel-event-video/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/xizmatlar/travel-event-video/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/xizmatlar/travel-event-video/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/xizmatlar/travel-event-video/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nodatiy.com/ru/xizmatlar/online-kurs-kontenti/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/xizmatlar/online-kurs-kontenti/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/xizmatlar/online-kurs-kontenti/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/xizmatlar/online-kurs-kontenti/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/xizmatlar/online-kurs-kontenti/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nodatiy.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://nodatiy.com/assets/og-3.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nodatiy.com/en/xizmatlar/podcast-production/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/xizmatlar/podcast-production/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/xizmatlar/podcast-production/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/xizmatlar/podcast-production/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/xizmatlar/podcast-production/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nodatiy.com/en/xizmatlar/youtube-kontent/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/xizmatlar/youtube-kontent/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/xizmatlar/youtube-kontent/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/xizmatlar/youtube-kontent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/xizmatlar/youtube-kontent/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nodatiy.com/en/xizmatlar/reels-short-form/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/xizmatlar/reels-short-form/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/xizmatlar/reels-short-form/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/xizmatlar/reels-short-form/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/xizmatlar/reels-short-form/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nodatiy.com/en/xizmatlar/tadbir-syomkasi/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/xizmatlar/tadbir-syomkasi/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/xizmatlar/tadbir-syomkasi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/xizmatlar/tadbir-syomkasi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/xizmatlar/tadbir-syomkasi/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nodatiy.com/en/xizmatlar/travel-event-video/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/xizmatlar/travel-event-video/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/xizmatlar/travel-event-video/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/xizmatlar/travel-event-video/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/xizmatlar/travel-event-video/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nodatiy.com/en/xizmatlar/online-kurs-kontenti/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nodatiy.com/xizmatlar/online-kurs-kontenti/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nodatiy.com/ru/xizmatlar/online-kurs-kontenti/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodatiy.com/en/xizmatlar/online-kurs-kontenti/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodatiy.com/xizmatlar/online-kurs-kontenti/"/>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

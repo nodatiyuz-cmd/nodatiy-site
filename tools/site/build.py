@@ -180,3 +180,5 @@ for sl,t,g,sh,le,pt in ns['SERVICES']:
 </html>
 """
     os.makedirs(G+f'xizmatlar/{sl}',exist_ok=True);open(G+f'xizmatlar/{sl}/index.html','w',encoding='utf-8').write(vv(h))
+import subprocess,sys
+subprocess.run([sys.executable,G+'tools/site/i18n.py'],check=True)
