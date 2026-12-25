@@ -5,14 +5,14 @@ Videolar qo'shish: VIDEOS ichida kerakli xizmatga ("YouTube ID", boshlanish_soni
 import html, json, os, re
 BASE = "https://nodatiy.com"
 NAME = "Hojimuqon Xalilov Vahobjon o'g'li"
-LASTMOD = "2026-10-06"
+LASTMOD = "2026-12-25"
 SERVICES = [
- ("podcast-production","Podcast production","Podcast production","Ko'p kamerali syomka, toza ovoz, yorug'lik va montaj.",
-  "Podcast uchun ko'p kamerali syomka, toza ovoz, to'g'ri yorug'lik va montaj. Suratga olishdan YouTube'ga chiqarishgacha bo'lgan jarayonni o'zim boshqaraman.",
+ ("podcast-production","Podcast production","Podcast production","Podkastingizni syomkadan tayyor epizodgacha qilib beraman.",
+  "Mehmon bilan suhbatingizni ko'p kamerada suratga olaman, ovozini tozalayman va tayyor epizod qilib topshiraman.",
   ["Ko'p kamerali syomka","Toza ovoz","Yorug'lik","Montaj","YouTube'ga chiqarish"]),
- ("youtube-kontent","YouTube kontent","YouTube kanal uchun video","Intervyu va suhbatlar, kanal uchun tayyor video va nashr qilish.",
-  "Intervyu, suhbat va boshqa formatlardagi videolarni YouTube kanalingiz uchun tayyorlayman: syomka, montaj va nashrga tayyorlash.",
-  ["Intervyu va suhbatlar","Montaj","Kanal uchun tayyor video","Nashrga tayyorlash"]),
+ ("youtube-kontent","YouTube kontent","YouTube kanal uchun video","Alohida videolar yoki kanalni to'liq yuritib berish.",
+  "Kanalingiz uchun alohida video tayyorlab beraman yoki podkast va kanalingizni to'liq yuritaman.",
+  ["Kanalni to'liq yuritish","Intervyu va suhbatlar","Montaj","Nashr qilish"]),
  ("reels-short-form","Reels va short-form","Reels va short-form","Uzun suhbatdan qisqa, e'tiborni ushlaydigan videolar.",
   "Uzun podcast va suhbatlardan Reels, Shorts va boshqa qisqa formatlar uchun e'tiborni ushlaydigan videolar tayyorlayman.",
   ["Qisqa videolar","Vertikal format","Tez montaj","Ijtimoiy tarmoqlar uchun"]),
@@ -40,6 +40,8 @@ VIDEOS["reels-short-form"] = [  # Shorts ID, 0, sarlavha (muqova: assets/reels/<
     ('5S9v-RQnA9Y', 0, 'Reels | Hojimurod Bakirov'),
     ('k2mtu2Mzdis', 0, 'Reels | Hojimurod Bakirov'),
 ]
+VIDEOS["tadbir-syomkasi"] = [("NfDzzGq8DSA",0,"Fikr yetakchilari Nonushta tadbiri")]
+VIDEOS["travel-event-video"] = [("bsPky9leQ3o",0,"Dadam bilan unutilmas safar: Turkiya"),("Q0XDRWfl53Q",0,"Fikr yetakchilari tog' safari")]
 VIDEOS["youtube-kontent"] = [  # vaqt belgisi 0 bo'lsa video boshidan ochiladi
     ('GQxH5K4hQxQ', 0, "Gumanoid robotlar, AI startap, Logistika, Biznes ta'lim | Akmal Paiziev  #Dayjest"),
     ('RIca_MOMgrA', 0, "Dangasallik aslida yo'qmi? | Soatov Mirjalol"),
@@ -115,89 +117,9 @@ for _sl in VIDEOS:
         _seen.add(_v[0]); _clean.append(_v)
     VIDEOS[_sl]=_clean
 
-PLAY = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="rgba(0,0,0,.5)"/><path d="M26 20l18 12-18 12z" fill="#fff"/></svg>'
-e = html.escape
-VERTICAL = {"reels-short-form"}  # 9:16 (vertikal) bo'limlar: Reels/Shorts, bosilganda sayt ichida pleyer ochiladi
-MODAL = open("tools/modal.html").read()
-def cover(i): return f"/assets/reels/{i}.webp" if os.path.exists(f"assets/reels/{i}.webp") else f"https://i.ytimg.com/vi_webp/{i}/hqdefault.webp"
-def page(s):
-    slug,title,goal,short,lead,pts = s; url=f"{BASE}/xizmatlar/{slug}/"; vids=VIDEOS.get(slug,[])
-    vert = slug in VERTICAL
-    if vids and vert:
-        cards=''.join(f'<a class="vcard reel" href="https://www.youtube.com/shorts/{v[0]}" data-id="{v[0]}" target="_blank" rel="noopener" aria-label="{e(v[2] if len(v)>2 and v[2] else title)}: ko\'rish"><img loading="lazy" decoding="async" width="360" height="640" alt="{e(v[2] if len(v)>2 and v[2] else title+" namunasi "+str(i+1))}" src="{cover(v[0])}">{PLAY}</a>' for i,v in enumerate(vids))
-        works=f'<div class="works rl">{cards}</div>'
-    elif vids:
-        cards=''.join(f'<a class="vcard" data-id="{v[0]}" data-start="{v[1]}"{' hidden' if len(vids)>18 and i>=12 else ''} href="https://www.youtube.com/watch?v={v[0]}{'&amp;t='+str(v[1])+'s' if v[1] else ''}" target="_blank" rel="noopener" aria-label="{e(v[2] if len(v)>2 and v[2] else title)}: YouTube\'da ko\'rish"><img loading="lazy" decoding="async" width="480" height="360" alt="{e(v[2] if len(v)>2 and v[2] else title+" namunasi "+str(i+1))}" src="https://i.ytimg.com/vi_webp/{v[0]}/hqdefault.webp">{PLAY}</a>' for i,v in enumerate(vids))
-        works=f'<div class="works">{cards}</div>'
-        if len(vids)>18:
-            works+=f'\n<div class="morewrap"><button class="morebtn" type="button" id="mb">Yana ko\'rsatish ({len(vids)-12})</button></div>\n<script>document.getElementById("mb").onclick=function(){{document.querySelectorAll("a.vcard[hidden]").forEach(function(a){{a.hidden=false}});this.parentNode.remove()}}</script>'
-    else:
-        works='<div class="works%s">'%(' rl' if vert else '')+('<div class="vcard%s ph"><span>Tez orada</span></div>'%(' reel' if vert else ''))*(4 if vert else 3)+'</div>\n<p class="note">Bu bo\'limdagi ishlar tez orada qo\'shiladi. Hozircha <a href="/#ishlar">asosiy sahifadagi namunalarni</a> ko\'rishingiz mumkin.</p>'
-    others=''.join(f'<a href="/xizmatlar/{o[0]}/">{e(o[1])}</a>' for o in SERVICES if o[0]!=slug)
-    ld=json.dumps({"@context":"https://schema.org","@graph":[
-      {"@type":"Service","name":title,"description":lead,"url":url,"areaServed":"UZ","provider":{"@type":"Person","name":NAME,"alternateName":"Hojimuqon","url":BASE+"/"}},
-      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bosh sahifa","item":BASE+"/"},{"@type":"ListItem","position":2,"name":"Xizmatlar","item":BASE+"/#xizmatlar"},{"@type":"ListItem","position":3,"name":title,"item":url}]}]},ensure_ascii=False,separators=(',',':'))
-    _g=json.loads(ld)
-    if vids: _g["@graph"].append({"@type":"ItemList","name":title+": qilingan ishlar","numberOfItems":len(vids),"itemListElement":[{"@type":"ListItem","position":i+1,"name":(v[2] if len(v)>2 and v[2] else title),"url":(f"https://www.youtube.com/shorts/{v[0]}" if vert else f"https://www.youtube.com/watch?v={v[0]}")} for i,v in enumerate(vids)]})
-    ld=json.dumps(_g,ensure_ascii=False,separators=(',',':'))
-    full=f"{title} | Hojimuqon, Nodatiy"
-    return f'''<!DOCTYPE html>
-<html lang="uz">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(full)}</title>
-<meta name="description" content="{e(lead)}">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-<link rel="canonical" href="{url}">
-<link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Sayt tavsifi (AI va agentlar uchun)">
-<link rel="icon" href="/assets/icon-nk-96.png" type="image/png" sizes="96x96">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<meta name="theme-color" content="#060607">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Nodatiy">
-<meta property="og:url" content="{url}">
-<meta property="og:title" content="{e(full)}">
-<meta property="og:description" content="{e(lead)}">
-<meta property="og:image" content="{BASE}/assets/og-3.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://i.ytimg.com">
-<script type="application/ld+json">{ld}</script>
-<link rel="stylesheet" href="/assets/page.css">
-<link rel="stylesheet" href="/assets/fx.css?v=3">
-<script src="/assets/fx.js?v=2" defer></script>
-</head>
-<body>
-<header><div class="wrap">
-<a href="/" aria-label="Bosh sahifa"><img src="/assets/logo-sm.webp" width="150" height="83" alt="Hojimuqon"></a>
-<nav><a href="/#ishlar">Ishlar</a><a href="/#hamkorlar">Loyihalar</a><a href="/#xizmatlar">Xizmatlar</a><a href="/#haqimda">Men haqimda</a></nav>
-<a class="btn sm" href="/?x={slug}#buyurtma">Buyurtma berish</a>
-</div></header>
-<main class="wrap">
-<nav class="crumbs" aria-label="Sahifa yo'li"><a href="/">Bosh sahifa</a> / <a href="/#xizmatlar">Xizmatlar</a> / <span>{e(title)}</span></nav>
-<h1>{e(title)}</h1>
-<p class="lead">{e(lead)}</p>
-<ul class="chips">{''.join(f"<li>{e(p)}</li>" for p in pts)}</ul>
-<div class="cta"><a class="btn" href="/?x={slug}#buyurtma">Buyurtma berish</a></div>
-<section>
-<h2>Qilingan ishlar</h2>
-{works}
-</section>
-<section>
-<h2>Boshqa xizmatlar</h2>
-<div class="more">{others}</div>
-</section>
-<div class="end"><h2>Loyihangizni muhokama qilamiz</h2><a class="btn" href="/?x={slug}#buyurtma">Buyurtma berish</a></div>
-</main>
-<footer>© 2026 {e(NAME)}, nodatiy.com<br><a href="/credits.html">Rasm mualliflari</a></footer>
-{(chr(60)+"script src=\"/assets/views.js\" defer>"+chr(60)+"/script>"+chr(10)) if vids else ""}{MODAL if vids else ""}</body>
-</html>
-'''
-for s in SERVICES:
-    d=f"xizmatlar/{s[0]}"; os.makedirs(d,exist_ok=True); open(d+"/index.html","w").write(page(s))
+# Xizmat sahifalari va bosh sahifa: tools/site/build.py (avval shu fayl emas, o'sha ishga tushiriladi).
+# DATA-END
+VERTICAL = {"reels-short-form"}
 urls=[(BASE+"/","1.0",True)]+[(f"{BASE}/xizmatlar/{s[0]}/","0.8",False) for s in SERVICES]
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for u,p,img in urls:
@@ -208,7 +130,7 @@ open("sitemap.xml","w").write(sm+'</urlset>\n'); print("Yaratildi:",len(SERVICES
 # ---------------- AI va agentlar uchun matnli fayllar: llms.txt, llms-full.txt ----------------
 # Diqqat: quyidagi matnlar saytdagi ma'lumotlar bilan bir xil bo'lishi kerak (index.html).
 def _vurl(slug,v):
-    if slug in VERTICAL: return f"https://www.youtube.com/shorts/{v[0]}"
+    if os.path.exists(f"assets/reels/{v[0]}.webp"): return f"https://www.youtube.com/shorts/{v[0]}"
     return f"https://www.youtube.com/watch?v={v[0]}"+(f"&t={v[1]}s" if v[1] else "")
 PHONE="+998 20 011 91 81"; TG="https://t.me/Hojimuqonn"; IG="https://www.instagram.com/nodatiy/"; YT="https://www.youtube.com/@nodatiy"
 SUM_UZ="Hojimuqon (Nodatiy) — O'zbekistondagi videograf va montajchi. Bizneslar va ekspertlar uchun podcast va YouTube production qiladi: syomka, ovoz, yorug'lik, montaj va nashr. 3+ yillik tajriba, 50+ professional podkast."
@@ -233,11 +155,11 @@ full+=f"""
 Podcast va intervyularni suratga olgan: Abdukarim Mirzayev, Ramazon Temirov, Abror Muxtor Aliy, Mirshakar Fayzulloyev, Sarvar Karimov, Hikmat Abdurahmonov, Laziz Adhamov, Hasanxon Yahyo Abdulmajid domla.
 
 ## Ishlangan loyihalar
-PDP Academy, Fikr Yetakchilari, Soha Vakili podcast, USAT University, TEAM University, Triple Talks, TUT Market.
+PDP Academy, Fikr Yetakchilari, Soha Vakili podcast, ABC Consult, FinSchool, USAT University, TEAM University, Triple Talks, TUT Market.
 
 ## Texnika
 - Kameralar: Sony FX3, Sony FX30, Sony A7 IV, Sony A7 III, Sony A7S III
-- Dasturlar: Adobe Premiere Pro, DaVinci Resolve, Adobe After Effects
+- Dasturlar: Adobe Premiere Pro, DaVinci Resolve, Adobe After Effects, Claude, ChatGPT
 
 ## Xizmatlar va qilingan ishlar
 """
@@ -248,6 +170,10 @@ for sl,t,g,sh,ld_,pt in SERVICES:
         full+="Qilingan ishlar (YouTube):\n"+"".join(f"- [{(v[2] if len(v)>2 and v[2] else t)}]({_vurl(sl,v)})\n" for v in vs)
     else:
         full+="Bu bo'limdagi ishlar tez orada qo'shiladi.\n"
+_T=json.load(open("assets/tariflar.json",encoding="utf-8"));_f=lambda n:f"{n:,}".replace(","," ")
+full+="\n## Narxlar (so'mda)\n"
+for p_ in _T["paketlar"]:
+    full+=f"\n### {p_['nomi']}\n{p_['izoh']}\n"+"".join(f"- {t_['nomi']}: {_f(t_['narx'])} so'm / {p_['birlik']}. {'; '.join(t_['ichida'])}.\n" for t_ in p_["tariflar"])
 full+=f"""
 ## Buyurtma berish va aloqa
 - Buyurtma formasi: {BASE}/#buyurtma (maydonlar: ism, aloqa, maqsad, qachonga kerak, byudjet)
@@ -263,7 +189,7 @@ full+=f"""
 
 **Qaysi texnikada ishlaydi?** Sony FX3, FX30, A7 IV, A7 III, A7S III kameralari; Adobe Premiere Pro, DaVinci Resolve va Adobe After Effects dasturlari.
 
-**Qaysi loyihalarda ishlagan?** PDP Academy, Fikr Yetakchilari, Soha Vakili podcast, USAT University, TEAM University, Triple Talks, TUT Market.
+**Qaysi loyihalarda ishlagan?** PDP Academy, Fikr Yetakchilari, Soha Vakili podcast, ABC Consult, FinSchool, USAT University, TEAM University, Triple Talks, TUT Market.
 
 **Qanday buyurtma beraman yoki bog'lanaman?** {BASE}/#buyurtma formasi, Telegram ({TG}), Instagram ({IG}) yoki telefon ({PHONE}) orqali.
 """
@@ -272,9 +198,9 @@ print("llms.txt:",len(short),"belgi | llms-full.txt:",len(full),"belgi")
 
 
 # ---------------- /api/views uchun ruxsat etilgan video ID lar ----------------
-_home=re.search(r"const V=\[(.*?)\];",open("index.html").read(),re.S)
+_home=re.findall(r'data-id="([\w-]{11})"',open("index.html").read())
 _ids=[]
-for _l in list(VIDEOS.values())+[[(m,) for m in re.findall(r'\["([\w-]{11})",\d+\]',_home.group(1))] if _home else []]:
+for _l in list(VIDEOS.values())+[[(m,) for m in _home]]:
     for _v in _l:
         if _v[0] not in _ids: _ids.append(_v[0])
 os.makedirs("functions/api",exist_ok=True)

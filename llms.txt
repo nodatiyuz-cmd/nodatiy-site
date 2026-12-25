@@ -11,8 +11,8 @@ Sayt tili: o'zbek (lotin yozuvi). Rasmiy sayt: https://nodatiy.com/
 - [Bosh sahifa](https://nodatiy.com/): xizmatlar, qilingan ishlar, loyihalar, texnika, buyurtma formasi
 
 ## Xizmatlar
-- [Podcast production](https://nodatiy.com/xizmatlar/podcast-production/): Ko'p kamerali syomka, toza ovoz, yorug'lik va montaj.
-- [YouTube kontent](https://nodatiy.com/xizmatlar/youtube-kontent/): Intervyu va suhbatlar, kanal uchun tayyor video va nashr qilish.
+- [Podcast production](https://nodatiy.com/xizmatlar/podcast-production/): Podkastingizni syomkadan tayyor epizodgacha qilib beraman.
+- [YouTube kontent](https://nodatiy.com/xizmatlar/youtube-kontent/): Alohida videolar yoki kanalni to'liq yuritib berish.
 - [Reels va short-form](https://nodatiy.com/xizmatlar/reels-short-form/): Uzun suhbatdan qisqa, e'tiborni ushlaydigan videolar.
 - [Tadbir syomkasi](https://nodatiy.com/xizmatlar/tadbir-syomkasi/): Konferensiya, uchrashuv va yopiq tadbirlarni suratga olish.
 - [Travel va event video](https://nodatiy.com/xizmatlar/travel-event-video/): Safar va ekspeditsiyalardan emotsiyaga boy kontent.

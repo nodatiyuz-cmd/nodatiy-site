@@ -5,7 +5,7 @@
 English: Hojimuqon (Nodatiy) is a videographer and video editor in Uzbekistan. He produces podcasts and YouTube content for businesses and experts: filming, sound, lighting, editing and publishing.
 Русский: Hojimuqon (Nodatiy) — видеограф и монтажёр из Узбекистана. Делает продакшн подкастов и YouTube-контента для бизнеса и экспертов: съёмка, звук, свет, монтаж и публикация.
 
-Rasmiy sayt: https://nodatiy.com/ . Sayt tili: o'zbek (lotin yozuvi). Yangilangan: 2026-10-06.
+Rasmiy sayt: https://nodatiy.com/ . Sayt tili: o'zbek (lotin yozuvi). Yangilangan: 2026-12-25.
 
 ## Kim bu?
 Hojimuqon Xalilov Vahobjon o'g'li (Hojimuqon, brend: Nodatiy) — videograf va montajchi. Yo'lini PDP Academy'da stajyorlikdan boshlagan, keyin to'qqiz oy shu yerda o'quv darslari, intervyu va tadbirlarni suratga olgan. Hozir Fikr Yetakchilari va Soha Vakili podcast kabi loyihalarda ishlaydi. Vizual va audio sifatiga alohida e'tibor beradi. Texnik ijro bilan cheklanmaydi: opening, montaj va umumiy kontent yechimlari bo'yicha maslahat ham beradi.
@@ -20,17 +20,17 @@ Hojimuqon Xalilov Vahobjon o'g'li (Hojimuqon, brend: Nodatiy) — videograf va m
 Podcast va intervyularni suratga olgan: Abdukarim Mirzayev, Ramazon Temirov, Abror Muxtor Aliy, Mirshakar Fayzulloyev, Sarvar Karimov, Hikmat Abdurahmonov, Laziz Adhamov, Hasanxon Yahyo Abdulmajid domla.
 
 ## Ishlangan loyihalar
-PDP Academy, Fikr Yetakchilari, Soha Vakili podcast, USAT University, TEAM University, Triple Talks, TUT Market.
+PDP Academy, Fikr Yetakchilari, Soha Vakili podcast, ABC Consult, FinSchool, USAT University, TEAM University, Triple Talks, TUT Market.
 
 ## Texnika
 - Kameralar: Sony FX3, Sony FX30, Sony A7 IV, Sony A7 III, Sony A7S III
-- Dasturlar: Adobe Premiere Pro, DaVinci Resolve, Adobe After Effects
+- Dasturlar: Adobe Premiere Pro, DaVinci Resolve, Adobe After Effects, Claude, ChatGPT
 
 ## Xizmatlar va qilingan ishlar
 
 ### Podcast production
 Sahifa: https://nodatiy.com/xizmatlar/podcast-production/
-Podcast uchun ko'p kamerali syomka, toza ovoz, to'g'ri yorug'lik va montaj. Suratga olishdan YouTube'ga chiqarishgacha bo'lgan jarayonni o'zim boshqaraman.
+Mehmon bilan suhbatingizni ko'p kamerada suratga olaman, ovozini tozalayman va tayyor epizod qilib topshiraman.
 Nimalar kiradi: Ko'p kamerali syomka, Toza ovoz, Yorug'lik, Montaj, YouTube'ga chiqarish.
 Qilingan ishlar (YouTube):
 - [KOFIRLAR, TASHQI KUCH, MAZHAB MONOPOLIYASI, DINIY TA'LIM, G'ARB, KONSPIROLOGIYA – ABROR MUXTOR ALIY](https://www.youtube.com/watch?v=wyULmvkAKmo&t=17s)
@@ -84,8 +84,8 @@ Qilingan ishlar (YouTube):
 
 ### YouTube kontent
 Sahifa: https://nodatiy.com/xizmatlar/youtube-kontent/
-Intervyu, suhbat va boshqa formatlardagi videolarni YouTube kanalingiz uchun tayyorlayman: syomka, montaj va nashrga tayyorlash.
-Nimalar kiradi: Intervyu va suhbatlar, Montaj, Kanal uchun tayyor video, Nashrga tayyorlash.
+Kanalingiz uchun alohida video tayyorlab beraman yoki podkast va kanalingizni to'liq yuritaman.
+Nimalar kiradi: Kanalni to'liq yuritish, Intervyu va suhbatlar, Montaj, Nashr qilish.
 Qilingan ishlar (YouTube):
 - [Gumanoid robotlar, AI startap, Logistika, Biznes ta'lim | Akmal Paiziev  #Dayjest](https://www.youtube.com/watch?v=GQxH5K4hQxQ)
 - [Dangasallik aslida yo'qmi? | Soatov Mirjalol](https://www.youtube.com/watch?v=RIca_MOMgrA)
@@ -115,19 +115,42 @@ Qilingan ishlar (YouTube):
 Sahifa: https://nodatiy.com/xizmatlar/tadbir-syomkasi/
 Konferensiya, uchrashuv va yopiq tadbirlarni suratga olaman va ularni tayyor videoga aylantiraman.
 Nimalar kiradi: Konferensiya va uchrashuvlar, Yopiq tadbirlar, Syomka va montaj.
-Bu bo'limdagi ishlar tez orada qo'shiladi.
+Qilingan ishlar (YouTube):
+- [Fikr yetakchilari Nonushta tadbiri](https://www.youtube.com/shorts/NfDzzGq8DSA)
 
 ### Travel va event video
 Sahifa: https://nodatiy.com/xizmatlar/travel-event-video/
 Safar, ekspeditsiya va ko'p kunlik tadbirlarni suratga olib, emotsiyaga boy video tayyorlayman.
 Nimalar kiradi: Safar va ekspeditsiyalar, Ko'p kunlik syomka, Emotsiyaga boy montaj.
-Bu bo'limdagi ishlar tez orada qo'shiladi.
+Qilingan ishlar (YouTube):
+- [Dadam bilan unutilmas safar: Turkiya](https://www.youtube.com/watch?v=bsPky9leQ3o)
+- [Fikr yetakchilari tog' safari](https://www.youtube.com/shorts/Q0XDRWfl53Q)
 
 ### Online kurs kontenti
 Sahifa: https://nodatiy.com/xizmatlar/online-kurs-kontenti/
 Online kurs darslarini suratga olaman va tushunarli, tartibli qilib montaj qilaman.
 Nimalar kiradi: Dars syomkasi, Toza ovoz va tasvir, Tushunarli montaj.
 Bu bo'limdagi ishlar tez orada qo'shiladi.
+
+## Narxlar (so'mda)
+
+### Podkast
+Narx 1 epizod uchun. Texnika ijarasi narxga kirmaydi, alohida to'lanadi.
+- Oddiy: 1 500 000 so'm / epizod. Syomka: 2–3 kamera + mikrofon; Montaj: kesish, rang, ovozni tozalash; YouTube uchun to'liq epizod.
+- Standart: 2 000 000 so'm / epizod. Oddiy tarifdagi hammasi; Epizoddan 5 ta qisqa reels.
+- Premium: 3 900 000 so'm / epizod. Standart tarifdagi hammasi; Epizoddan 10 ta qisqa reels; Ko'p infografika va animatsiya; Epizod ichidagi reklama: syomka + montaj; 3 xil cover (YouTube A/B test uchun); YouTube'ga yuklab berish + timecode.
+
+### Reels
+Syomka + montaj, hamma tarifda animatsiya bor. Reels — vertikal qisqa video, YouTube uchun uzun versiya qilinmaydi. Oyiga 10 tadan ko'p bo'lsa, har bir qo'shimcha reels shu narxda.
+- 1 ta reels: 800 000 so'm / dona. Syomka: 1 kamera + 1 mikrofon; Montaj, titr, musiqa; Animatsiya.
+- Oyiga 10+ · oddiy: 250 000 so'm / dona. Syomka: 1 kamera + 1 mikrofon; Montaj, titr, musiqa; Animatsiya.
+- Oyiga 10+ · animatsiyali: 400 000 so'm / dona. Syomka: 1 kamera + 1 mikrofon; Montaj, titr, musiqa; Ko'p animatsiya.
+
+### Tadbir
+Hamma tarifda 2 kamera.
+- Oddiy: 2 000 000 so'm / tadbir. 1 operator, 2 kamera; Texnika ichida; Montaj: tadbir haqida obzor video.
+- Standart: 2 500 000 so'm / tadbir. 2 operator: biri 2 kamerada, biri Ronin bilan B-roll oladi; Texnika ichida; Montaj: tadbir haqida obzor video.
+- Premium: 4 750 000 so'm / tadbir. Standart tarifdagi hammasi; Tadbirdan 15 ta reels.
 
 ## Buyurtma berish va aloqa
 - Buyurtma formasi: https://nodatiy.com/#buyurtma (maydonlar: ism, aloqa, maqsad, qachonga kerak, byudjet)
@@ -143,6 +166,6 @@ Bu bo'limdagi ishlar tez orada qo'shiladi.
 
 **Qaysi texnikada ishlaydi?** Sony FX3, FX30, A7 IV, A7 III, A7S III kameralari; Adobe Premiere Pro, DaVinci Resolve va Adobe After Effects dasturlari.
 
-**Qaysi loyihalarda ishlagan?** PDP Academy, Fikr Yetakchilari, Soha Vakili podcast, USAT University, TEAM University, Triple Talks, TUT Market.
+**Qaysi loyihalarda ishlagan?** PDP Academy, Fikr Yetakchilari, Soha Vakili podcast, ABC Consult, FinSchool, USAT University, TEAM University, Triple Talks, TUT Market.
 
 **Qanday buyurtma beraman yoki bog'lanaman?** https://nodatiy.com/#buyurtma formasi, Telegram (https://t.me/Hojimuqonn), Instagram (https://www.instagram.com/nodatiy/) yoki telefon (+998 20 011 91 81) orqali.
