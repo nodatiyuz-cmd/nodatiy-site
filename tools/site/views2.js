@@ -1,4 +1,6 @@
 /* Jonli ko'rilishlar: /api/views. Xato bo'lsa HTML dagi qiymat qoladi. */
+/* scroll paytida kartalar kursor ostida kattalashib-kichraymasin (muqova miltillashining sababi) */
+(()=>{let t;const H=document.documentElement;addEventListener("scroll",()=>{clearTimeout(t);H.classList.add("sc");t=setTimeout(()=>H.classList.remove("sc"),130)},{capture:true,passive:true})})();
 (()=>{
 const NB="\u00a0",fm=n=>Math.round(n).toLocaleString("en-US").replace(/,/g,NB),tv=document.getElementById("tv");
 if(tv)fetch("/api/views?total=1").then(r=>r.ok?r.json():{}).then(d=>{if(typeof d.total!=="number"||d.total<1e6)return;tv.roll?tv.roll(fm(d.total)):tv.textContent=fm(d.total);tv.parentElement.classList.add("is-live")}).catch(()=>{});

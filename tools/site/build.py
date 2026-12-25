@@ -29,8 +29,8 @@ def fv(n):
     if n<1000:return ""
     if n<10000:return str(n//100/10).replace('.',',').replace(',0','')+" ming marta ko'rilgan"
     return f"{n//1000} ming marta ko'rilgan"
-works="".join(f'<a class="vcard" data-id="{i}" href="https://www.youtube.com/watch?v={i}" target="_blank" rel="noopener"><div class="th"><img src="assets/works/{i}.webp" srcset="assets/works/s/{i}.webp 720w, assets/works/{i}.webp 1120w" sizes="(max-width:640px) 86vw, min(980px,82vw)" width="1120" height="630" alt=""{"" if n<2 else " loading=lazy"} decoding="async"><i class="pl"></i></div><div class="cp"><div><b>{t}</b><span>{c}</span></div><span class="vw" data-vw>{fv(v)}</span></div></a>' for n,(i,t,c,v) in enumerate(W))
-reels="".join(f'<a href="https://www.youtube.com/shorts/{i}" data-id="{i}" target="_blank" rel="noopener" aria-label="Reels {n+1}"><img src="assets/reels/{i}.webp" width="540" height="960" alt="" loading="lazy" decoding="async"><i class="pl"></i></a>' for n,i in enumerate(R))
+works="".join(f'<a class="vcard" data-id="{i}" href="https://www.youtube.com/watch?v={i}" target="_blank" rel="noopener"><div class="th"><img src="assets/works/{i}.webp" srcset="assets/works/s/{i}.webp 720w, assets/works/{i}.webp 1120w" sizes="(max-width:640px) 86vw, min(980px,82vw)" width="1120" height="630" alt=""{"" if n<2 else " loading=lazy"} decoding="sync"><i class="pl"></i></div><div class="cp"><div><b>{t}</b><span>{c}</span></div><span class="vw" data-vw>{fv(v)}</span></div></a>' for n,(i,t,c,v) in enumerate(W))
+reels="".join(f'<a href="https://www.youtube.com/shorts/{i}" data-id="{i}" target="_blank" rel="noopener" aria-label="Reels {n+1}"><img src="assets/reels/{i}.webp" width="540" height="960" alt="" loading="lazy" decoding="sync"><i class="pl"></i></a>' for n,i in enumerate(R))
 U={"podkast":("Podkast","epizod"),"reels":("Reels","dona"),"tadbir":("Tadbir","tadbir")}
 pk={p["id"]:p for p in T["paketlar"]};tar=[]
 for pid,(nm,un) in U.items():
@@ -59,7 +59,7 @@ for q in T["qoshimcha_xizmatlar"]:
     ex+=f'<div class="bx"><h3>{q["nomi"]}</h3><p class="note">{q["izoh"]}</p>{rows}</div>'
 tm="".join(f'<div><b>{s["nomi"]}</b><span>{s["matn"]}</span></div>' for s in T["shartlar"])
 bs=json.load(open(A+'backstage.json',encoding='utf-8'))
-back="".join(f'<a href="{a}" style="--r2:{r}" data-cap="{c}"><img src="{t}" width="{w}" height="{h}" alt="{al}" loading="lazy" decoding="async"></a>' for a,r,c,t,w,h,al in bs)
+back="".join(f'<a href="{a}" style="--r2:{r}" data-cap="{c}"><img src="{t}" width="{w}" height="{h}" alt="{al}" loading="lazy" decoding="sync"></a>' for a,r,c,t,w,h,al in bs)
 assert len(bs)==7
 src=open(G+'tools/build_services.py',encoding='utf-8').read();ns={}
 exec(src[:src.index('# DATA-END')],ns)
@@ -100,7 +100,7 @@ js=open(A+'apple.js',encoding='utf-8').read()
 import hashlib
 from PIL import Image
 os.makedirs(G+'assets/works/s',exist_ok=True)
-for i,*_ in W:
+for i in sorted(f[:-5] for f in os.listdir(G+'assets/works') if f.endswith('.webp')): # xizmat oynasi va galereya uchun 720w
     if not os.path.exists(G+f'assets/works/s/{i}.webp'):Image.open(G+f'assets/works/{i}.webp').convert('RGB').resize((720,405),Image.LANCZOS).save(G+f'assets/works/s/{i}.webp',quality=76,method=6)
 for i,*_ in W:
     if not os.path.exists(G+f'assets/works/t/{i}.webp'):os.makedirs(G+'assets/works/t',exist_ok=True);Image.open(G+f'assets/works/{i}.webp').convert('RGB').resize((336,189),Image.LANCZOS).save(G+f'assets/works/t/{i}.webp',quality=72,method=6)
@@ -127,7 +127,7 @@ for sl,t,g,sh,le,pt in ns['SERVICES']:
         o=''
         for n,(i,ti,ch,vw) in enumerate(l):
             href=("https://www.youtube.com/shorts/" if v else "https://www.youtube.com/watch?v=")+i;src='/assets/'+('reels/' if v else 'works/'+('s/' if os.path.exists(G+f'assets/works/s/{i}.webp') else ''))+i+'.webp'
-            o+=f'<a href="{href}" data-id="{i}" target="_blank" rel="noopener"><div class="th"><img src="{src}" width="{540 if v else 720}" height="{960 if v else 405}" alt=""{" loading=lazy" if n>2 else ""} decoding="async"><i class="pl"></i></div><b>{E(ti)}</b>'+(f'<span>{E(ch)}{", " if fv(vw) else ""}<i data-vw style="font-style:normal">{fv(vw).replace(chr(39),"‘")}</i></span>' if ch else '')+'</a>'
+            o+=f'<a href="{href}" data-id="{i}" target="_blank" rel="noopener"><div class="th"><img src="{src}" width="{540 if v else 720}" height="{960 if v else 405}" alt=""{" loading=lazy" if n>2 else ""} decoding="sync"><i class="pl"></i></div><b>{E(ti)}</b>'+(f'<span>{E(ch)}{", " if fv(vw) else ""}<i data-vw style="font-style:normal">{fv(vw).replace(chr(39),"‘")}</i></span>' if ch else '')+'</a>'
         return f'<div class="gd{" v" if v else ""}">{o}</div>'
     al=d['h']+d['v']
     gr=[{"@type":"Service","name":t,"description":le,"url":url,"areaServed":"UZ","provider":{"@type":"Person","name":NM,"alternateName":"Hojimuqon","url":BA+"/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bosh sahifa","item":BA+"/"},{"@type":"ListItem","position":2,"name":"Xizmatlar","item":BA+"/#xizmatlar"},{"@type":"ListItem","position":3,"name":t,"item":url}]}]

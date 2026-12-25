@@ -138,7 +138,7 @@ let tx=0;md.addEventListener("touchstart",e=>tx=e.changedTouches[0].clientX,{pas
 const sv=$("sv"),SVD=JSON.parse($("svd").textContent);let sb=null;
 const vw=n=>n<1e3?"":(n<1e4?String(Math.floor(n/100)/10).replace(".",","):Math.floor(n/1e3))+" тыс. просмотров";
 const card=(v,t)=>{const a=document.createElement("a"),th=document.createElement("div"),im=new Image,i=document.createElement("i"),b=document.createElement("b"),s=document.createElement("span");
-a.href=(t?"https://www.youtube.com/shorts/":"https://www.youtube.com/watch?v=")+v[0];a.target="_blank";a.rel="noopener";a.dataset.id=v[0];th.className="th";im.loading="lazy";im.alt="";im.src="/assets/"+(t?"reels/":"works/")+v[0]+".webp";i.className="pl";th.append(im,i);b.textContent=v[1];s.textContent=[v[2],vw(v[3]||0)].filter(Boolean).join(", ");a.append(th,b,s);return a};
+a.href=(t?"https://www.youtube.com/shorts/":"https://www.youtube.com/watch?v=")+v[0];a.target="_blank";a.rel="noopener";a.dataset.id=v[0];th.className="th";im.loading=matchMedia("(hover:hover)").matches?"eager":"lazy";im.decoding="sync";im.alt="";im.src="/assets/"+(t?"reels/":"works/s/")+v[0]+".webp";i.className="pl";th.append(im,i);b.textContent=v[1];s.textContent=[v[2],vw(v[3]||0)].filter(Boolean).join(", ");a.append(th,b,s);return a};
 const svShut=()=>{sv.hidden=true;document.documentElement.style.overflow="";sb&&sb.focus({preventScroll:true})};
 document.querySelectorAll("[data-s]").forEach(c=>c.addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();sb=c;const d=SVD[c.dataset.s],g=$("svg");
 $("svt").textContent=d.t;$("svl").textContent=d.l;$("svb").dataset.goal=d.g;g.replaceChildren();
