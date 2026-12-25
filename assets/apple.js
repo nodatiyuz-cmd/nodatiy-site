@@ -40,6 +40,17 @@ let last=-1,ls=0;
 const heroTick=t=>{requestAnimationFrame(heroTick);if(!vis||document.hidden)return;const dt=Math.min(.05,(t-t0)/1000||0);t0=t;tgt=heroOpen();op+=(tgt-op)*Math.min(1,dt*(op<.7?2.6:7));if(Math.abs(op-last)>.0006){drawIris(op);last=op}if(t-ls>31){ls=t;drawSig(t/1000)}};
 if(RM){drawIris(.92);drawSig(0);addEventListener("resize",()=>{drawIris(.92);drawSig(0)})}else{requestAnimationFrame(heroTick);addEventListener("resize",()=>last=-1)}
 
+/* ---------- raqamlar: ko'ringanda taxtadek aylanib chiqadi ---------- */
+[$("tv"),...document.querySelectorAll(".nums li b")].forEach(el=>{let on=false,tx="";
+const put=()=>el.querySelectorAll(".st").forEach(s=>s.style.transform=`translateY(${on?-(10+ +s.dataset.v):0}em)`);
+el.roll=t=>{if(t===tx)return;const same=tx.replace(/\d/g,"0")===t.replace(/\d/g,"0");tx=t;
+if(same){let k=0;const v=t.replace(/\D/g,"");el.querySelectorAll(".st").forEach(s=>s.dataset.v=v[k++]);el.firstChild.textContent=t;put();return}
+const h=document.createElement("span"),w=document.createElement("span");h.className="vh";h.textContent=t;w.setAttribute("aria-hidden","true");let n=0;
+for(const c of t){if(/\s/.test(c)){const g=document.createElement("span");g.className="sg";w.append(g);continue}const d=document.createElement("span"),k=document.createElement("span");d.className="dg";k.className="ck";if(/\d/.test(c)){const s=document.createElement("span");s.className="st";s.dataset.v=c;s.style.setProperty("--n",n++);s.innerHTML="01234567890123456789".replace(/./g,"<i>$&</i>");k.append(s)}else k.textContent=c;d.append(k);w.append(d)}
+el.replaceChildren(h,w);if(on){on=false;put();el.offsetWidth;on=true}put()};
+el.roll(el.textContent);
+new IntersectionObserver(e=>{const v=e[0];if(v.intersectionRatio>=.6){on=true;put()}else if(!v.isIntersecting){on=false;put()}},{threshold:[0,.6]}).observe(el)});
+
 /* ---------- 2. Galereya ---------- */
 const gal=$("gal"),GA=[...gal.children],dots=$("dots");let cur=0,hold=0,gv=false;
 dots.innerHTML=GA.map((_,i)=>`<button type="button" aria-label="Video ${i+1}"><i></i></button>`).join("");
