@@ -43,6 +43,8 @@ VIDEOS["reels-short-form"] = [  # Shorts ID, 0, sarlavha (muqova: assets/reels/<
 VIDEOS["tadbir-syomkasi"] = [("NfDzzGq8DSA",0,"Fikr yetakchilari Nonushta tadbiri")]
 VIDEOS["travel-event-video"] = [("bsPky9leQ3o",0,"Dadam bilan unutilmas safar: Turkiya"),("Q0XDRWfl53Q",0,"Fikr yetakchilari tog' safari")]
 VIDEOS["youtube-kontent"] = [  # vaqt belgisi 0 bo'lsa video boshidan ochiladi
+    ('EjyTJu69bEI', 0, "Quruvchilar yo'l qo'yadigan eng katta xato: Necha kvadratli uylar TEZROQ sotiladi?"),
+    ('56MgY3AdyxY', 0, 'Sayohat uchun nega aynan Yevropa?'),
     ('GQxH5K4hQxQ', 0, "Gumanoid robotlar, AI startap, Logistika, Biznes ta'lim | Akmal Paiziev  #Dayjest"),
     ('RIca_MOMgrA', 0, "Dangasallik aslida yo'qmi? | Soatov Mirjalol"),
     ('9qGSB5K0Mgw', 0, 'Diqqatingiz o‘g‘irlanmoqda, iltimos ehtiyot bo‘ling!'),
@@ -52,6 +54,11 @@ VIDEOS["youtube-kontent"] = [  # vaqt belgisi 0 bo'lsa video boshidan ochiladi
     ('7SUu1xocusE', 0, "Bunga e'tibor bermasangiz, kanalingiz barbod bo'ladi!"),
 ]
 VIDEOS["podcast-production"] = [
+    ('Rlbwutwm6vs', 0, 'Nega mehmonlarga savollarni oldindan bermaymiz? | 3 yillik sarhisob'),
+    ('7XyOs1r5JRU', 0, "Bitta YouTube kanaldan 55 000 $: Amerika YouTube'idan pul qanday topiladi? | Oybek Bozorov"),
+    ('kdo2nD-fYWw', 0, "Noldan boshlab top-IT menejer bo'lish sirlari | Shavkat Karimov"),
+    ('QUCKsQlBOEs', 0, "Jadidlar G'arb loyihasimi yoki millat qahramonlari? | Maksud Askarov"),
+    ('fH5wDjrCsBI', 0, 'Genofondimiz xavf ostidami? Olima ogohlantiradi | Shahlo Turdikulova'),
     ('wyULmvkAKmo', 17, "KOFIRLAR, TASHQI KUCH, MAZHAB MONOPOLIYASI, DINIY TA'LIM, G'ARB, KONSPIROLOGIYA – ABROR MUXTOR ALIY"),
     ('_KWBw6mrXLU', 4, "O'zbek parlamentiga ishonch, Prezident hokimiyati, Energetika islohoti, Ta'lim, Tramp siyosati"),
     ('L2YAq8itUDM', 7256, 'Taqdirga iymon keltirish, Radikalizm, Zamonaviy hayot va xilma-xil fikrlik!'),

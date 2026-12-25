@@ -2,8 +2,15 @@ import json,re,os,shutil,html
 A=os.path.dirname(os.path.abspath(__file__))+'/';G=os.path.abspath(A+'../..')+'/'
 T=json.load(open(G+'assets/tariflar.json',encoding='utf-8'))
 fm=lambda n:f"{n:,}".replace(",","\u00a0")
-W=[("L2YAq8itUDM","Taqdirga iymon keltirish, radikalizm va zamonaviy hayot","Fikr yetakchilari",314106),
+W=[("fH5wDjrCsBI","Genofondimiz xavf ostidami? Shahlo Turdikulova","Fikr yetakchilari",53721),
+("7XyOs1r5JRU","Bitta YouTube kanaldan 55 000 $. Oybek Bozorov","Soha vakili podkasti",657),
+("L2YAq8itUDM","Taqdirga iymon keltirish, radikalizm va zamonaviy hayot","Fikr yetakchilari",314106),
+("EjyTJu69bEI","Quruvchilar yo'l qo'yadigan eng katta xato: necha kvadratli uylar tezroq sotiladi?","Shaxobiddin Islambekov",31),
+("QUCKsQlBOEs","Jadidlar G'arb loyihasimi yoki millat qahramonlari? Maksud Askarov","Fikr yetakchilari",31389),
 ("PuxD8ThC3-U","Saroy masxarabozlari: din kulgiga qarshimi?","Fikr yetakchilari",120018),
+("56MgY3AdyxY","Sayohat uchun nega aynan Yevropa?","SamTraveluz",330),
+("Rlbwutwm6vs","Nega mehmonlarga savollarni oldindan bermaymiz? 3 yillik sarhisob","Fikr yetakchilari",30891),
+("kdo2nD-fYWw","Noldan boshlab top-IT menejer bo'lish sirlari. Shavkat Karimov","Soha vakili podkasti",2688),
 ("GQxH5K4hQxQ","Gumanoid robotlar, AI startap va logistika. Akmal Paiziev","Fikr yetakchilari",13365),
 ("OdDpfLR6Ye8","Tadbirkorlik falsafasi va rivojlanish yo'li. Abdukarim Mirzayev","Fikr yetakchilari",71841),
 ("zWl2hJdDJss","Ramazon Temirov: jangchi uchun eng qiyin sinov nima?","Soha vakili podkasti",31640),
@@ -80,7 +87,7 @@ b=open(A+'body.html',encoding='utf-8').read()
 def wrow(l,k,v):
     c=''.join(f'<a tabindex="-1" data-l="{k}" data-i="{n}" href="https://www.youtube.com/{"shorts/" if v else "watch?v="}{i}" target="_blank" rel="noopener"><img src="assets/{"reels" if v else "works"}/t/{i}.webp" width="{198 if v else 336}" height="{352 if v else 189}" alt="" decoding="async"></a>' for n,i in l)
     return f'<div class="wr{" v" if v else ""}"><div>{c}{c}</div></div>'
-_w=[(n,x[0]) for n,x in enumerate(W)];wall=wrow(_w[0:5],'g',0)+wrow([(n,R[n]) for n in(0,5,3,7,1,8,4,2,9,6)],'r',1)+wrow(_w[5:10],'g',0)+wrow(_w[10:15],'g',0)
+_w=[(n,x[0]) for n,x in enumerate(W)];wall=wrow(_w[0:7],'g',0)+wrow([(n,R[n]) for n in(0,5,3,7,1,8,4,2,9,6)],'r',1)+wrow(_w[7:14],'g',0)+wrow(_w[14:],'g',0)
 for k,v in dict(WALL=wall,WORKS=works,REELS=reels,SEG=seg,TAR="".join(tar),EXTRA=ex,TERMS=tm,BACK=back).items():
     assert '{{'+k+'}}' in b,k
     b=b.replace('{{'+k+'}}',v)
