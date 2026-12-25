@@ -123,6 +123,7 @@ AR={'uz':'Til','ru':'Язык','en':'Language'}
 def ln(p,L,base=''):return f'<div class="ln" role="group" aria-label="{AR[L]}">'+''.join(f'<a href="{base}/{"" if k=="uz" else k+"/"}{p}" hreflang="{k}" lang="{k}" title="{v[1]}"{" aria-current=page" if k==L else ""}>{v[0]}</a>' for k,v in NM.items())+'</div>'
 def fin(s,p,L):
     s=s.replace('{{LN}}',ln(p,L))
+    s=s.replace('og-4-uz.jpg',f'og-4-{L}.jpg')
     h=''.join(f'<link rel="alternate" hreflang="{k}" href="{B}/{"" if k in("uz","x-default") else k+"/"}{p}">\n' for k in('uz','ru','en','x-default'))
     return re.sub(r'(<link rel="canonical"[^>]*>\n)',lambda m:m[1]+h,s,count=1)
 if __name__=='__main__':

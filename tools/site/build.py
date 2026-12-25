@@ -155,7 +155,7 @@ for sl,t,g,sh,le,pt in ns['SERVICES']:
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{E(full)}">
 <meta property="og:description" content="{E(le)}">
-<meta property="og:image" content="{BA}/assets/og-3.jpg">
+<meta property="og:image" content="{BA}/assets/og-4-uz.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">

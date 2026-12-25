@@ -131,7 +131,7 @@ urls=[(BASE+"/","1.0",True)]+[(f"{BASE}/xizmatlar/{s[0]}/","0.8",False) for s in
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
 for u,p,img in [(u.replace(BASE+"/",f"{BASE}/{l}",1),p,i) for l in("","ru/","en/") for u,p,i in urls]:
     _r=re.sub(r"^(?:ru|en)/","",u[len(BASE)+1:])
-    sm+=f'  <url>\n    <loc>{u}</loc>\n'+"".join(f'    <xhtml:link rel="alternate" hreflang="{k}" href="{BASE}/{l}{_r}"/>\n' for k,l in(("uz",""),("ru","ru/"),("en","en/"),("x-default","")))+f'    <lastmod>{LASTMOD}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{p}</priority>\n'+(f'    <image:image><image:loc>{BASE}/assets/og-3.jpg</image:loc></image:image>\n' if img else '')+'  </url>\n'
+    sm+=f'  <url>\n    <loc>{u}</loc>\n'+"".join(f'    <xhtml:link rel="alternate" hreflang="{k}" href="{BASE}/{l}{_r}"/>\n' for k,l in(("uz",""),("ru","ru/"),("en","en/"),("x-default","")))+f'    <lastmod>{LASTMOD}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{p}</priority>\n'+(f'    <image:image><image:loc>{BASE}/assets/og-4-uz.jpg</image:loc></image:image>\n' if img else '')+'  </url>\n'
 open("sitemap.xml","w").write(sm+'</urlset>\n'); print("Yaratildi:",len(SERVICES),"sahifa + sitemap")
 
 
