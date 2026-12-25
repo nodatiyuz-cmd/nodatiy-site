@@ -42,7 +42,7 @@ if(RM){drawIris(.92);drawSig(0);addEventListener("resize",()=>{drawIris(.92);dra
 
 /* ---------- raqamlar: ko'ringanda taxtadek aylanib chiqadi ---------- */
 [$("tv"),...document.querySelectorAll(".nums li b")].forEach(el=>{let on=false,tx="";
-const put=()=>el.querySelectorAll(".st").forEach(s=>s.style.transform=`translateY(${on?-(10+ +s.dataset.v):0}em)`);
+const put=()=>el.querySelectorAll(".st").forEach(s=>s.style.transform=`translateY(${on?-1.5*(10+ +s.dataset.v):0}em)`);
 el.roll=t=>{if(t===tx)return;const same=tx.replace(/\d/g,"0")===t.replace(/\d/g,"0");tx=t;
 if(same){let k=0;const v=t.replace(/\D/g,"");el.querySelectorAll(".st").forEach(s=>s.dataset.v=v[k++]);el.firstChild.textContent=t;put();return}
 const h=document.createElement("span"),w=document.createElement("span");h.className="vh";h.textContent=t;w.setAttribute("aria-hidden","true");let n=0;
