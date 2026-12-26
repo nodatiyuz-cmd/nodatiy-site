@@ -40,16 +40,22 @@ let last=-1,ls=0;
 const heroTick=t=>{requestAnimationFrame(heroTick);if(!vis||document.hidden)return;const dt=Math.min(.05,(t-t0)/1000||0);t0=t;tgt=heroOpen();op+=(tgt-op)*Math.min(1,dt*(op<.7?2.6:7));if(Math.abs(op-last)>.0006){drawIris(op);last=op}if(t-ls>31){ls=t;drawSig(t/1000)}};
 if(RM){drawIris(.92);drawSig(0);addEventListener("resize",()=>{drawIris(.92);drawSig(0)})}else{requestAnimationFrame(heroTick);addEventListener("resize",()=>last=-1)}
 
-/* ---------- raqamlar: ko'ringanda taxtadek aylanib chiqadi ---------- */
-[$("tv"),...document.querySelectorAll(".nums li b")].forEach(el=>{let on=false,tx="";
+/* ---------- raqamlar: 0 dan boshlanadi, xonalar chapdan bittalab qo'shiladi, keyin haqiqiy songa kelib to'xtaydi ---------- */
+[$("tv"),...document.querySelectorAll(".nums li b")].forEach(el=>{let on=false,tx="",tm=0;const C=el.classList;
 const put=()=>el.querySelectorAll(".st").forEach(s=>s.style.transform=`translateY(${on?-1.5*(10+ +s.dataset.v):0}em)`);
+const go=v=>{clearTimeout(tm);on=v;C.remove("rlg","rld");put();if(v){C.add("rlg");tm=setTimeout(()=>{C.remove("rlg");C.add("rld")},el.T+80)}};
 el.roll=t=>{if(t===tx)return;const same=tx.replace(/\d/g,"0")===t.replace(/\d/g,"0");tx=t;
 if(same){let k=0;const v=t.replace(/\D/g,"");el.querySelectorAll(".st").forEach(s=>s.dataset.v=v[k++]);el.firstChild.textContent=t;put();return}
-const h=document.createElement("span"),w=document.createElement("span");h.className="vh";h.textContent=t;w.setAttribute("aria-hidden","true");let n=0;
-for(const c of t){if(/\s/.test(c)){const g=document.createElement("span");g.className="sg";w.append(g);continue}const d=document.createElement("span"),k=document.createElement("span");d.className="dg";k.className="ck";if(/\d/.test(c)){const s=document.createElement("span");s.className="st";s.dataset.v=c;s.style.setProperty("--n",n++);s.innerHTML="01234567890123456789".replace(/./g,"<i>$&</i>");k.append(s)}else k.textContent=c;d.append(k);w.append(d)}
-el.replaceChildren(h,w);if(on){on=false;put();el.offsetWidth;on=true}put()};
+const h=document.createElement("span"),w=document.createElement("span"),A=[...t],n=t.replace(/\D/g,"").length;h.className="vh";h.textContent=t;w.setAttribute("aria-hidden","true");
+const T=el.T=n>3?2600:1700,W=280,G=n>3?170:260;let q=n; // q: o'ngdan nechanchi xona
+A.forEach((c,i)=>{const dg=/\d/.test(c),sep=!dg&&q>0&&q<n,k=dg?--q:q,d=document.createElement("span"),z=W+k*G;
+if(/\s/.test(c))d.className="sg";else{const x=document.createElement("span");d.className="dg";x.className="ck";
+if(dg){const s=document.createElement("span");s.className="st";s.dataset.v=c;const e=Math.max(W,z-120);s.style.setProperty("--e",e+"ms");s.style.setProperty("--t",T-(k*40)-e+"ms");s.innerHTML="01234567890123456789".replace(/./g,"<i>$&</i>");x.append(s)}else x.textContent=c;d.append(x)}
+if(dg&&k>0||sep){d.classList.add("xo");d.style.setProperty("--s",z+"ms")}
+w.append(d)});
+el.replaceChildren(h,w);if(on){on=false;put();el.offsetWidth;go(true)}else put()};
 el.roll(el.textContent);
-new IntersectionObserver(e=>{const v=e[0];if(v.intersectionRatio>=.6){on=true;put()}else if(!v.isIntersecting){on=false;put()}},{threshold:[0,.6]}).observe(el)});
+new IntersectionObserver(e=>{const v=e[0];if(v.intersectionRatio>=.6){if(!on)go(true)}else if(!v.isIntersecting&&on)go(false)},{threshold:[0,.6]}).observe(el.closest(".big,li"))});
 
 /* ---------- 2. Galereya ---------- */
 const gal=$("gal"),GA=[...gal.children],dots=$("dots");let cur=0,hold=0,gv=false;
