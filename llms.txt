@@ -11,12 +11,12 @@ Sayt tillari: o'zbek (asosiy, lotin yozuvi), ruscha https://nodatiy.com/ru/ , in
 - [Bosh sahifa](https://nodatiy.com/): xizmatlar, qilingan ishlar, loyihalar, texnika, buyurtma formasi
 
 ## Xizmatlar
-- [Podcast production](https://nodatiy.com/xizmatlar/podcast-production/): Podkastingizni syomkadan tayyor epizodgacha qilib beraman.
-- [YouTube kontent](https://nodatiy.com/xizmatlar/youtube-kontent/): Alohida videolar yoki kanalni to'liq yuritib berish.
-- [Reels va short-form](https://nodatiy.com/xizmatlar/reels-short-form/): Uzun suhbatdan qisqa, e'tiborni ushlaydigan videolar.
-- [Tadbir syomkasi](https://nodatiy.com/xizmatlar/tadbir-syomkasi/): Konferensiya, uchrashuv va yopiq tadbirlarni suratga olish.
-- [Travel va event video](https://nodatiy.com/xizmatlar/travel-event-video/): Safar va ekspeditsiyalardan emotsiyaga boy kontent.
-- [Online kurs kontenti](https://nodatiy.com/xizmatlar/online-kurs-kontenti/): Darslarni suratga olish va tushunarli qilib montaj qilish.
+- [Podcast production](https://nodatiy.com/xizmatlar/podcast-production/): Siz suhbatlashasiz, tayyor epizodni men topshiraman.
+- [YouTube kontent](https://nodatiy.com/xizmatlar/youtube-kontent/): Kanalga vaqtingiz yetmasa, uni men yuritaman.
+- [Reels va short-form](https://nodatiy.com/xizmatlar/reels-short-form/): Bitta suhbatingizdan bir nechta qisqa video chiqadi.
+- [Tadbir syomkasi](https://nodatiy.com/xizmatlar/tadbir-syomkasi/): Tadbir bir kunda o‘tadi, videosi uzoq xizmat qiladi.
+- [Travel va event video](https://nodatiy.com/xizmatlar/travel-event-video/): Safardagi jonli lahzalar brendingiz uchun kontent bo‘ladi.
+- [Online kurs kontenti](https://nodatiy.com/xizmatlar/online-kurs-kontenti/): Darsingiz o‘quvchiga tushunarli yetib boradi.
 
 ## Aloqa
 - Telegram: https://t.me/Hojimuqonn

@@ -292,6 +292,7 @@ td{border-top:1px solid #e8e8ed;padding:16px 16px 16px 0;vertical-align:top}td s
 
 /* form */
 /* buyurtma va aloqa bitta ekranga sig'adi */
+#haqimda,#tariflar{scroll-margin-top:96px}
 #buyurtma{padding:94px 0 28px;min-height:calc(100svh - 64px);display:flex;align-items:center}
 .fm{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:28px 72px;align-items:center}
 .fh h2{font-size:clamp(2.1rem,3.9vw,3.4rem)}.fh .lead{margin-top:16px}.fh .q{color:var(--mut);margin-top:22px;font-size:16px;line-height:1.45;max-width:30ch}
