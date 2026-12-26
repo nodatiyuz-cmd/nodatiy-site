@@ -40,21 +40,19 @@ let last=-1,ls=0;
 const heroTick=t=>{requestAnimationFrame(heroTick);if(!vis||document.hidden)return;const dt=Math.min(.05,(t-t0)/1000||0);t0=t;tgt=heroOpen();op+=(tgt-op)*Math.min(1,dt*(op<.7?2.6:7));if(Math.abs(op-last)>.0006){drawIris(op);last=op}if(t-ls>31){ls=t;drawSig(t/1000)}};
 if(RM){drawIris(.92);drawSig(0);addEventListener("resize",()=>{drawIris(.92);drawSig(0)})}else{requestAnimationFrame(heroTick);addEventListener("resize",()=>last=-1)}
 
-/* ---------- raqamlar: 0 dan boshlanadi, xonalar chapdan bittalab qo'shiladi, keyin haqiqiy songa kelib to'xtaydi ---------- */
-[$("tv"),...document.querySelectorAll(".nums li b")].forEach(el=>{let on=false,tx="",tm=0;const C=el.classList;
-const put=()=>el.querySelectorAll(".st").forEach(s=>s.style.transform=`translateY(${on?-1.5*(10+ +s.dataset.v):0}em)`);
-const go=v=>{clearTimeout(tm);on=v;C.remove("rlg","rld");put();if(v){C.add("rlg");tm=setTimeout(()=>{C.remove("rlg");C.add("rld")},el.T+80)}};
-el.roll=t=>{if(t===tx)return;const same=tx.replace(/\d/g,"0")===t.replace(/\d/g,"0");tx=t;
-if(same){let k=0;const v=t.replace(/\D/g,"");el.querySelectorAll(".st").forEach(s=>s.dataset.v=v[k++]);el.firstChild.textContent=t;put();return}
-const h=document.createElement("span"),w=document.createElement("span"),A=[...t],n=t.replace(/\D/g,"").length;h.className="vh";h.textContent=t;w.setAttribute("aria-hidden","true");
-const T=el.T=n>3?2600:1700,W=280,G=n>3?170:260;let q=n; // q: o'ngdan nechanchi xona
-A.forEach((c,i)=>{const dg=/\d/.test(c),sep=!dg&&q>0&&q<n,k=dg?--q:q,d=document.createElement("span"),z=W+k*G;
-if(/\s/.test(c))d.className="sg";else{const x=document.createElement("span");d.className="dg";x.className="ck";
-if(dg){const s=document.createElement("span");s.className="st";s.dataset.v=c;const e=Math.max(W,z-120);s.style.setProperty("--e",e+"ms");s.style.setProperty("--t",T-(k*40)-e+"ms");s.innerHTML="01234567890123456789".replace(/./g,"<i>$&</i>");x.append(s)}else x.textContent=c;d.append(x)}
-if(dg&&k>0||sep){d.classList.add("xo");d.style.setProperty("--s",z+"ms")}
-w.append(d)});
-el.replaceChildren(h,w);if(on){on=false;put();el.offsetWidth;go(true)}else put()};
-el.roll(el.textContent);
+/* ---------- raqamlar: 0, 1, 2, 3 ... deb sanab, tobora tezlashib haqiqiy songa yetadi ---------- */
+[$("tv"),...document.querySelectorAll(".nums li b")].forEach(el=>{let on=false,tx="",N=0,cur=0,raf=0,pre="",suf="",sep="";
+const h=document.createElement("span"),w=document.createElement("span");h.className="vh";w.setAttribute("aria-hidden","true");
+const show=v=>{cur=v;const t=pre+String(v).replace(/\B(?=(\d{3})+$)/g,sep)+suf,K=w.children;
+if(K.length!==t.length)w.replaceChildren(...[...t].map(()=>{const d=document.createElement("span");d.append(document.createElement("span"));return d}));
+[...t].forEach((c,i)=>{const d=K[i],k=d.firstChild,g=/\s/.test(c);if(k.textContent!==c)k.textContent=c;const q=g?"sg":"dg";if(d.className!==q){d.className=q;k.className=g?"":"ck"}})};
+const run=(from,T)=>{cancelAnimationFrame(raf);if(RM){show(N);return}let t0=0;const big=!from&&N>1000,L=Math.log(N+1);
+const f=n=>{t0=t0||n;const t=Math.min(1,(n-t0)/T),p=t<.7?t/.85:1-(1-t)*(1-t)/.51; // avval bir tekis, oxirida silliq sekinlashadi
+show(t===1?N:big?Math.min(N,Math.floor(Math.exp(L*p)-1+1e-6)):from+Math.floor((N-from)*p+1e-6));if(t<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+el.roll=t=>{if(t===tx)return;const m=t.match(/^(\D*)(\d[\d\s,]*\d|\d)(\D*)$/);tx=t;h.textContent=t;pre=m[1];suf=m[3];sep=(m[2].match(/\D/)||[""])[0];const o=N;N=+m[2].replace(/\D/g,"");
+if(on&&cur===o)run(cur,900);else if(!on)show(0)};
+const go=v=>{on=v;cancelAnimationFrame(raf);if(v){show(0);run(0,N>1000?4000:N>9?1700:1100)}else show(0)};
+el.roll(el.textContent);el.replaceChildren(h,w);
 new IntersectionObserver(e=>{const v=e[0];if(v.intersectionRatio>=.6){if(!on)go(true)}else if(!v.isIntersecting&&on)go(false)},{threshold:[0,.6]}).observe(el.closest(".big,li"))});
 
 /* ---------- 2. Galereya ---------- */
