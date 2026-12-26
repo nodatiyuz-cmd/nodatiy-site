@@ -8,7 +8,7 @@ for l in open(A+'i18n.tsv',encoding='utf-8').read().split('\n'):
     if l.strip():
         u,r,e=l.split('\t');D['ru'][nz(u)]=r;D['en'][nz(u)]=re.sub(r"(\w)'(\w)",r'\1’\2',e)
 MISS=set();NB='\u00a0'
-def num(s,L):return re.sub(r'(?<=\d)[ \u00a0](?=\d{3}(?!\d))',',' if L=='en' else NB,s)
+def num(s,L):return s if s.startswith('+') else re.sub(r'(?<=\d)[ \u00a0](?=\d{3}(?!\d))',',' if L=='en' else NB,s)
 P=[(r"([\d,]+) ming marta ko'rilgan",lambda m,L:m[1]+NB+'тыс. просмотров' if L=='ru' else m[1].replace(',','.')+'K views'),
 (r"so'm / (\w+)",lambda m,L:('сум / ' if L=='ru' else 'UZS / ')+tr(m[1],L)),
 (r"(Podkast|Reels|Tadbir) · (.+) \(([\d ]+) so'm/(\w+)\)",lambda m,L:f"{tr(m[1],L)} · {tr(m[2],L)} ({num(m[3],L)} {'сум' if L=='ru' else 'UZS'}/{tr(m[4],L)})"),
