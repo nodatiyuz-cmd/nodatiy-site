@@ -40,7 +40,7 @@ let last=-1,ls=0;
 const heroTick=t=>{requestAnimationFrame(heroTick);if(!vis||document.hidden)return;const dt=Math.min(.05,(t-t0)/1000||0);t0=t;tgt=heroOpen();op+=(tgt-op)*Math.min(1,dt*(op<.7?2.6:7));if(Math.abs(op-last)>.0006){drawIris(op);last=op}if(t-ls>31){ls=t;drawSig(t/1000)}};
 if(RM){drawIris(.92);drawSig(0);addEventListener("resize",()=>{drawIris(.92);drawSig(0)})}else{requestAnimationFrame(heroTick);addEventListener("resize",()=>last=-1)}
 
-/* ---------- raqamlar: 0, 1, 2, 3 ... deb sanab, tobora tezlashib haqiqiy songa yetadi ---------- */
+/* ---------- raqamlar: 0, 1, 2, 3 ... deb sanab, tobora tezlashib haqiqiy songa yetadi (sahifa ochilganda bir marta) ---------- */
 [$("tv"),...document.querySelectorAll(".nums li b")].forEach(el=>{let on=false,tx="",N=0,cur=0,raf=0,pre="",suf="",sep="";
 const h=document.createElement("span"),w=document.createElement("span");h.className="vh";w.setAttribute("aria-hidden","true");
 const show=v=>{cur=v;const t=pre+String(v).replace(/\B(?=(\d{3})+$)/g,sep)+suf,K=w.children;
@@ -51,9 +51,9 @@ const f=n=>{t0=t0||n;const t=Math.min(1,(n-t0)/T),p=t<.7?t/.85:1-(1-t)*(1-t)/.51
 show(t===1?N:big?Math.min(N,Math.floor(Math.exp(L*p)-1+1e-6)):from+Math.floor((N-from)*p+1e-6));if(t<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
 el.roll=t=>{if(t===tx)return;const m=t.match(/^(\D*)(\d[\d\s,]*\d|\d)(\D*)$/);tx=t;h.textContent=t;pre=m[1];suf=m[3];sep=(m[2].match(/\D/)||[""])[0];const o=N;N=+m[2].replace(/\D/g,"");
 if(on&&cur===o)run(cur,900);else if(!on)show(0)};
-const go=v=>{on=v;cancelAnimationFrame(raf);if(v){show(0);run(0,N>1000?4000:N>9?1700:1100)}else show(0)};
+const go=()=>{on=true;run(0,N>1000?4000:N>9?1700:1100)};
 el.roll(el.textContent);el.replaceChildren(h,w);
-new IntersectionObserver(e=>{const v=e[0];if(v.intersectionRatio>=.6){if(!on)go(true)}else if(!v.isIntersecting&&on)go(false)},{threshold:[0,.6]}).observe(el.closest(".big,li"))});
+new IntersectionObserver((e,o)=>{if(e.some(v=>v.intersectionRatio>=.6)){o.disconnect();go()}},{threshold:.6}).observe(el.closest(".big,li"))});
 
 /* ---------- 2. Galereya ---------- */
 const gal=$("gal"),GA=[...gal.children],dots=$("dots");let cur=0,hold=0,gv=false;
