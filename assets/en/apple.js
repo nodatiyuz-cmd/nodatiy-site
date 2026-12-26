@@ -127,7 +127,7 @@ addEventListener("scroll",hc,{passive:true});addEventListener("resize",hc);hc();
 /* ---------- 4. Oynalar: video va surat ---------- */
 const md=$("md"),RL=[...$("rs").children],BS=[...$("bs").children];let L=GA,k=0;
 const show=i=>{k=(i+L.length)%L.length;const a=L[k],ph=L===BS;$("mv").hidden=ph;$("mg").hidden=!ph;$("mv").style.display=ph?"none":"";$("mg").style.display=ph?"":"none";md.classList.toggle("r",/shorts/.test(a.href));$("mq").textContent=(k+1)+" / "+L.length;
-if(ph){$("mi").src=a.href;$("mi").alt=a.firstElementChild.alt;$("mt").textContent=a.dataset.cap||""}else if(window.PV){/* ko'rish nusxasi: pleyer o'rnida muqova */let c=$("mc");if(!c){c=document.createElement("div");c.id="mc";const i=new Image,s=document.createElement("span");i.alt="";s.textContent="Saytda video shu oynada ijro etiladi";c.append(i,s);$("mv").append(c);$("mf").style.display="none"}c.firstChild.src=a.querySelector("img").src}
+if(ph){$("mi").src=a.href;$("mi").alt=a.firstElementChild.alt;$("mt").textContent=a.dataset.cap||""}else if(window.PV){/* ko'rish nusxasi: pleyer o'rnida muqova */let c=$("mc");if(!c){c=document.createElement("div");c.id="mc";const i=new Image,s=document.createElement("span");i.alt="";s.textContent="Saytda video shu oynada ijro etiladi";c.append(i,s);$("mv").append(c);$("mf").style.display="none"}c.firstChild.src=(a.querySelector("img")||{}).src||"/assets/works/s/"+a.dataset.id+".webp"}
 else $("mf").src="https://www.youtube-nocookie.com/embed/"+a.dataset.id+"?autoplay=1&playsinline=1&rel=0&modestbranding=1"};
 const shut=()=>{md.hidden=true;$("mf").src="about:blank";document.documentElement.style.overflow=sv.hidden?"":"hidden";L[k].focus({preventScroll:true});if(L===GA)go(k)};
 const wire=l=>l.forEach((a,i)=>a.addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
@@ -155,6 +155,17 @@ sv.hidden=false;document.documentElement.style.overflow="hidden";$("sp").scrollT
 if(!window.PV&&d.h.length)for(let k=0;k<d.h.length;k+=20)fetch("/api/views?ids="+d.h.slice(k,k+20).map(v=>v[0]).join(",")).then(r=>r.ok?r.json():{}).then(m=>d.h.forEach(v=>{if(typeof m[v[0]]==="number"){v[3]=m[v[0]];const a=g.querySelector(`[data-id="${v[0]}"] span`);if(a)a.textContent=[v[2],vw(v[3])].filter(Boolean).join(", ")}})).catch(()=>{})}));
 $("svx").onclick=svShut;sv.addEventListener("click",e=>{if(e.target===sv)svShut()});$("svb").addEventListener("click",()=>{svShut();pick($("svb").dataset.goal)});
 addEventListener("keydown",e=>{if(sv.hidden||!md.hidden)return;if(e.key==="Escape")svShut();else if(e.key==="Tab"){const f=[...sv.querySelectorAll("a,button")],n=e.shiftKey?f[0]:f[f.length-1];if(document.activeElement===n||(e.shiftKey&&document.activeElement===$("sp"))){e.preventDefault();(e.shiftKey?f[f.length-1]:f[0]).focus()}}},true);
+
+/* ---------- mehmonlar: ism ustiga borilganda suhbati tepasidan chiqadi (faqat kompyuterda) ---------- */
+{const G=document.querySelector(".gst"),NL=[...G.querySelectorAll(".gn")],V=Object.fromEntries(SVD["podcast-production"].h.map(v=>[v[0],v]));wire(NL);
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){const el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e},p=el("span","gp"),th=el("span","th"),im=new Image,a=el("span","gpt"),c=el("span","gpc");p.setAttribute("aria-hidden","true");im.alt="";im.decoding="sync";th.append(im,el("i","pl"));p.append(th,a,c);G.append(p);let cu=null,tm=0;
+const src=n=>"/assets/works/s/"+n.dataset.id+".webp";
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();NL.forEach(n=>{(new Image).src=src(n)})}},{rootMargin:"600px"}).observe(G);
+const hide=()=>{clearTimeout(tm);tm=setTimeout(()=>{cu&&cu.classList.remove("on");cu=null;p.classList.remove("in");G.classList.remove("h")},70)};
+const pop=n=>{clearTimeout(tm);if(n===cu)return;cu&&cu.classList.remove("on");cu=n;n.classList.add("on");G.classList.add("h");const v=V[n.dataset.id];im.src=src(n);a.textContent=v[1];c.textContent=[v[2],vw(v[3]||0)].filter(Boolean).join(", ");
+const g=G.getBoundingClientRect(),r=n.getBoundingClientRect(),W=p.offsetWidth,H=p.offsetHeight,m=r.left+r.width/2,x=Math.max(16,Math.min(innerWidth-W-16,m-W/2)),dw=r.top-H-12<62;
+p.style.transition="none";p.classList.remove("in");p.classList.toggle("dw",dw);p.style.left=x-g.left+"px";p.style.top=(dw?r.bottom+10:r.top-H-10)-g.top+"px";p.style.setProperty("--ox",m-x+"px");p.offsetWidth;p.style.transition="";p.classList.add("in")};
+NL.forEach(n=>{n.addEventListener("pointerenter",()=>pop(n));n.addEventListener("pointerleave",hide);n.addEventListener("focus",()=>{if(n.matches(":focus-visible"))pop(n)});n.addEventListener("blur",hide)})}}
 
 /* ---------- obyektiv ichidagi ishlar: katakcha kattalashib linzani to'ldiradi ---------- */
 {const wl=$("wl"),TL=[...wl.querySelectorAll("a")],HV0=matchMedia("(hover:hover) and (pointer:fine)").matches;let cu=null,zm=null,tm=0;
